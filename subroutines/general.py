@@ -390,7 +390,7 @@ def get_xieq_VT(V,T,n_0,nus,refdata):
 # ============================================= #
 def level_to_string(functional,basis,dftgrid=None):
     level      = rf"{functional.upper():s}_{basis.upper():s}"
-    if dftgrid not in (None,""): level += rf"_dftgrid{int(dftgrid):d}"
+    if dftgrid not in (None,""): level += rf"-dftgrid{int(dftgrid):d}"
     # replace * by _ast_ to avoid name problems
     level      = level.replace("**","_ast_ast_")
     level      = level.replace("*","_ast_")
