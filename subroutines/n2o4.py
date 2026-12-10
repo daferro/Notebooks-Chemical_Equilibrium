@@ -311,16 +311,16 @@ def selfcheck_rate_constants(arrhenius,T=298.):
 # ============================================= #
 # ---- Specific for N2O4 <-> 2NO2 (PART 2) ---- #
 # ============================================= #
-def optimize_and_freqs_n2o4(molecule,UNPAIREDS,CHARGES,key,DFTGRID,GEOMINFO):
+def optimize_and_freqs_n2o4(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
     print(rf" * Molecule: {molecule:s}")
-    dftdata = general.optimize_and_freqs(molecule,UNPAIREDS[molecule],CHARGES[molecule],key[0],key[1],DFTGRID)
+    dftdata = general.optimize_and_freqs(molecule,UNPAIREDS[molecule],CHARGES[molecule],key[0],key[1],key[2])
     print("")
     # visualize molecule
-    xyz_opt = general.files_of_interest(molecule,key[0],key[1],DFTGRID)[1]
+    xyz_opt = general.files_of_interest(molecule,key[0],key[1],key[2])[1]
     view    = general.create_visualization_xyz(xyz_opt)
     general.show_indented(view, indent_px=50)
     # download button
-    general.pyscf_download(molecule,key[0],key[1],DFTGRID,[1])
+    general.pyscf_download(molecule,key[0],key[1],key[2],[1])
     # print geometric info
     geominfo = general.geometric_info_xyz(xyz_opt,GEOMINFO[molecule])
     print(geominfo)
@@ -421,7 +421,7 @@ REFERENCE_DFT[("pbe0-d4","6-31g*")] = {
     },
 }
 # --------------------------------------------- #
-def load_reference_dft(molecule,UNPAIREDS,CHARGES,key,DFTGRID,GEOMINFO):
+def load_reference_dft(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
     """Alternative to optimize_and_freqs_n2o4: returns the molecular data of a
     previous calculation (REFERENCE_DFT) instead of running PySCF.
 
@@ -442,7 +442,7 @@ def load_reference_dft(molecule,UNPAIREDS,CHARGES,key,DFTGRID,GEOMINFO):
        return None
     print(rf"     - reference data loaded ({REFERENCE_DFT_INFO:s}); no calculation was run")
     # optimized geometry: write it, show it and print the geometric parameters
-    xyz_opt = general.files_of_interest(molecule,key[0],key[1],DFTGRID)[1]
+    xyz_opt = general.files_of_interest(molecule,key[0],key[1],key[2])[1]
     symbols = [atom[0] for atom in ref["xyz"]]
     coords  = np.array([atom[1:] for atom in ref["xyz"]])
     try:
