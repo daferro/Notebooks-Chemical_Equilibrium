@@ -311,16 +311,18 @@ def selfcheck_rate_constants(arrhenius,T=298.):
 # ============================================= #
 # ---- Specific for N2O4 <-> 2NO2 (PART 2) ---- #
 # ============================================= #
-def optimize_and_freqs_n2o4(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
+def optimize_and_freqs_n2o4(molecule,UNPAIREDS,CHARGES,key,DFTGRID,GEOMINFO):
+    """key = (functional,basis); the grid level is passed separately, so that a new
+    calculation with another grid overwrites the data stored for the same key."""
     print(rf" * Molecule: {molecule:s}")
-    dftdata = general.optimize_and_freqs(molecule,UNPAIREDS[molecule],CHARGES[molecule],key[0],key[1],key[2])
+    dftdata = general.optimize_and_freqs(molecule,UNPAIREDS[molecule],CHARGES[molecule],key[0],key[1],DFTGRID)
     print("")
     # visualize molecule
-    xyz_opt = general.files_of_interest(molecule,key[0],key[1],key[2])[1]
+    xyz_opt = general.files_of_interest(molecule,key[0],key[1],DFTGRID)[1]
     view    = general.create_visualization_xyz(xyz_opt)
     general.show_indented(view, indent_px=50)
     # download button
-    general.pyscf_download(molecule,key[0],key[1],key[2],[1])
+    general.pyscf_download(molecule,key[0],key[1],DFTGRID,[1])
     # print geometric info
     geominfo = general.geometric_info_xyz(xyz_opt,GEOMINFO[molecule])
     print(geominfo)
@@ -341,6 +343,7 @@ def optimize_and_freqs_n2o4(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
 # wavenumbers (1/m), E0 and ZPE (hartree). A fresh calculation may differ slightly
 # (about 0.1 kJ/mol in Delta_r G^o), depending on the grid level and software version.
 REFERENCE_DFT_INFO = "PySCF 2.11.0, 6-31G* basis set, DFT grid level 5"
+REFERENCE_DFT_GRID = 5
 REFERENCE_DFT = {}
 REFERENCE_DFT[("b3lyp-d4","6-31g*")] = {
     "N2O4": {
@@ -429,6 +432,7 @@ def load_reference_dft(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
     be the right ones, and the rotational symmetry number is left unassigned
     (sigma = 1): it has to be set in the following section of the notebook."""
     print(rf" * Molecule: {molecule:s}")
+    key = tuple(key[:2])   # (functional,basis); the reference data were obtained with grid level 5
     if key not in REFERENCE_DFT or molecule not in REFERENCE_DFT[key]:
        print(rf"     - no reference data for {molecule:s} at this level; run the calculation instead")
        return None
@@ -442,7 +446,7 @@ def load_reference_dft(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
        return None
     print(rf"     - reference data loaded ({REFERENCE_DFT_INFO:s}); no calculation was run")
     # optimized geometry: write it, show it and print the geometric parameters
-    xyz_opt = general.files_of_interest(molecule,key[0],key[1],key[2])[1]
+    xyz_opt = general.files_of_interest(molecule,key[0],key[1],REFERENCE_DFT_GRID)[1]
     symbols = [atom[0] for atom in ref["xyz"]]
     coords  = np.array([atom[1:] for atom in ref["xyz"]])
     try:

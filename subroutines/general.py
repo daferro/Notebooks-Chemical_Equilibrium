@@ -388,12 +388,19 @@ def get_xieq_VT(V,T,n_0,nus,refdata):
 # ============================================= #
 # Functions for PART 2: STATIST.-THERMODYNAMICS #
 # ============================================= #
-def level_to_string(functional,basis,dftgrid):
-    level      = rf"{functional.upper():s}_{basis.upper():s}_dftgrid{dftgrid}"
+def level_to_string(functional,basis,dftgrid=None):
+    level      = rf"{functional.upper():s}_{basis.upper():s}"
+    if dftgrid not in (None,""): level += rf"_dftgrid{int(dftgrid):d}"
     # replace * by _ast_ to avoid name problems
     level      = level.replace("**","_ast_ast_")
     level      = level.replace("*","_ast_")
     return level
+# --------------------------------------------- #
+def level_label(key):
+    '''Readable label of a level: (functional,basis) or (functional,basis,grid)'''
+    label = rf"{key[0].upper()}/{key[1].upper()}"
+    if len(key) > 2: label += rf" (grid {key[2]})"
+    return label
 # --------------------------------------------- #
 def files_of_interest(molecule,functional="",basis="",DFTGRID=""):
 
@@ -865,7 +872,7 @@ def print_sym_nums(MOLECULES,LEVELS,DFTDATA):
     while len(smol) < nn: smol = " "+smol+" " 
     if    len(smol) > nn: smol = smol[:-1]
 
-    SLEVELS = [rf"{functional}/{basis}(grid:{dftgrid})" for functional,basis,dftgrid in LEVELS]
+    SLEVELS = [level_label(key) for key in LEVELS]
     mm      = max([len(slevel) for slevel in SLEVELS])
     SLEVELS = [("%%%is"%mm)%slevel for slevel in SLEVELS]
 
