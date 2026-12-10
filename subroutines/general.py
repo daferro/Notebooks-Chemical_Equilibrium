@@ -389,7 +389,7 @@ def get_xieq_VT(V,T,n_0,nus,refdata):
 # Functions for PART 2: STATIST.-THERMODYNAMICS #
 # ============================================= #
 def level_to_string(functional,basis,dftgrid):
-    level      = rf"{functional.upper():s}_{basis.upper():s}_dftgrid{dftgrid:d}"
+    level      = rf"{functional.upper():s}_{basis.upper():s}_dftgrid{dftgrid}"
     # replace * by _ast_ to avoid name problems
     level      = level.replace("**","_ast_ast_")
     level      = level.replace("*","_ast_")
