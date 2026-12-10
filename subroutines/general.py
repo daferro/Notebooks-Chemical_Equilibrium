@@ -388,8 +388,8 @@ def get_xieq_VT(V,T,n_0,nus,refdata):
 # ============================================= #
 # Functions for PART 2: STATIST.-THERMODYNAMICS #
 # ============================================= #
-def level_to_string(functional,basis):
-    level      = rf"{functional.upper():s}_{basis.upper():s}"
+def level_to_string(functional,basis,dftgrid):
+    level      = rf"{functional.upper():s}_{basis.upper():s}_dftgrid{dftgrid:d}"
     # replace * by _ast_ to avoid name problems
     level      = level.replace("**","_ast_ast_")
     level      = level.replace("*","_ast_")
@@ -397,14 +397,12 @@ def level_to_string(functional,basis):
 # --------------------------------------------- #
 def files_of_interest(molecule,functional="",basis="",DFTGRID=""):
 
-    level      = level_to_string(functional,basis)
+    level      = level_to_string(functional,basis,DFTGRID)
     # filenames
-    try   : sgrid = rf".grid{DFTGRID:d}"
-    except: sgrid = rf""
     xyz_guess  = rf"xyz_guess-{molecule:s}.xyz"
-    xyz_opt    = rf"xyz_optim-{molecule:s}.{level:s}{sgrid:s}.xyz"
-    output_opt = rf"pyscf_opt-{molecule:s}.{level:s}{sgrid:s}.out"
-    output_frq = rf"pyscf_frq-{molecule:s}.{level:s}{sgrid:s}.out"
+    xyz_opt    = rf"xyz_optim-{molecule:s}.{level:s}.xyz"
+    output_opt = rf"pyscf_opt-{molecule:s}.{level:s}.out"
+    output_frq = rf"pyscf_frq-{molecule:s}.{level:s}.out"
     # return filenames
     return xyz_guess,xyz_opt,output_opt,output_frq
 # --------------------------------------------- #
@@ -867,7 +865,7 @@ def print_sym_nums(MOLECULES,LEVELS,DFTDATA):
     while len(smol) < nn: smol = " "+smol+" " 
     if    len(smol) > nn: smol = smol[:-1]
 
-    SLEVELS = [rf"{functional}/{basis}" for functional,basis in LEVELS]
+    SLEVELS = [rf"{functional}/{basis}(grid:{dftgrid})" for functional,basis,dftgrid in LEVELS]
     mm      = max([len(slevel) for slevel in SLEVELS])
     SLEVELS = [("%%%is"%mm)%slevel for slevel in SLEVELS]
 
@@ -878,8 +876,7 @@ def print_sym_nums(MOLECULES,LEVELS,DFTDATA):
     for molecule in MOLECULES:
         if molecule not in DFTDATA: continue
         line = rf" {molecule:{nn}s} "
-        for functional,basis in LEVELS:
-            key = (functional,basis)
+        for key in LEVELS:
             if key in DFTDATA[molecule]:
                sigma  = DFTDATA[molecule][key]["rotsigma"]
                ssigma = str(sigma)
@@ -1013,7 +1010,7 @@ def plot_DGo_T_statmech(T,DGo_T,DGo_model,DCP,TREF,DGo_ref,key):
     plt.legend(loc="best",fontsize=12)
 
     if DGo_model is not None:
-       level = level_to_string(key[0],key[1])
+       level = level_to_string(*key)
        fname = rf"plot_DGo_T_stat_{level:s}_{DCP:5.2f}.svg"
        # ---- download button ----
        fig = plt.gcf()
