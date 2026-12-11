@@ -530,7 +530,7 @@ def get_constants_N2O4(T):
     string += rf"     - equilibrium constant   Kp^o = {Kp_o:.3E}" + "\n"
     string += rf"     - equilibrium constant   Kc^o = {Kc_o:.3E}" + "\n"
     string += rf"     - forward  rate constant kfw  = {kfw:.3E} 1/s" + "\n"
-    string += rf"     - backward rate constant kbw  = {kbw:.3E} m^3 / mol / s" + "\n"
+    string += rf"     - backward rate constant kbw  = {kbw*1000:.3E} 1 / (s M)" + "\n"
     string += "\n"
     # return data
     return DGo,Kp_o,Kc_o,kfw,kbw,string
