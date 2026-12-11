@@ -175,6 +175,9 @@ def plot_intercept_N2O4(T,P,yB):
     plt.show()
     plt.close()
     # --- Information on the tangent (intercept method) ---
+    print(f"Temperature: {T:6.2f} K")
+    print(f"Pressure   : {P:6.2f} bar")
+    print("")
     print(rf"Tangent to Gm at y(NO2) = {yB:.6f}   [Gm is referred to G(0); values in units of RT]")
     print(rf"   * slope                                 = {m:+.5f}")
     print(rf"   * intercept at y(NO2) = 0 [ ~ mu(N2O4)] = {b:+.5f}")
