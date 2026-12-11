@@ -318,7 +318,7 @@ def optimize_and_freqs_n2o4(molecule,UNPAIREDS,CHARGES,key,DFTGRID,GEOMINFO):
     """key = (functional,basis); the grid level is passed separately, so that a new
     calculation with another grid overwrites the data stored for the same key."""
     print(rf" * Molecule: {molecule:s}")
-    dftdata = general.optimize_and_freqs(molecule,UNPAIREDS[molecule],CHARGES[molecule],key[0],key[1],DFTGRID)
+    dftdata = general.optimize_and_freqs(molecule,UNPAIREDS[molecule],CHARGES[molecule],key[0],key[1],DFTGRID,True)
     print("")
     # visualize molecule
     xyz_opt = general.files_of_interest(molecule,key[0],key[1],DFTGRID)[1]
@@ -348,84 +348,92 @@ def optimize_and_freqs_n2o4(molecule,UNPAIREDS,CHARGES,key,DFTGRID,GEOMINFO):
 REFERENCE_DFT_INFO = "PySCF 2.11.0, 6-31G* basis set, DFT grid level 5"
 REFERENCE_DFT_GRID = 5
 REFERENCE_DFT = {}
+# --------------------------------------------- #
 REFERENCE_DFT[("b3lyp-d4","6-31g*")] = {
     "N2O4": {
-        "natoms"  : 6,
-        "mass"    : 92.010000,
         "rotcons" : [6.477259E+09, 3.645212E+09, 2.332532E+09],
-        "islinear": False,
         "freqs"   : [9728.5, 22803.4, 30055.3, 43705.8, 50100.0, 68944.8, 75724.1, 84040.7, 133438.6, 146399.7, 183708.6, 186302.1],
         "ZPE"     : 0.02357793,
-        "unpaired": 0,
-        "charge"  : 0,
         "E0"      : -410.16703541,
-        "xyz"     : [("O",-1.349000,1.104172,0.000000), ("O",1.349000,1.104172,0.000000), ("O",-1.349000,-1.104172,0.000000), ("O",1.349000,-1.104172,0.000000), ("N",-0.889838,0.000000,0.000000), ("N",0.889838,-0.000000,0.000000)],
+        "xyz"     : [("O",-1.349000,+1.104172,0.000000),
+                     ("O",+1.349000,+1.104172,0.000000),
+                     ("O",-1.349000,-1.104172,0.000000),
+                     ("O",+1.349000,-1.104172,0.000000),
+                     ("N",-0.889838, 0.000000,0.000000),
+                     ("N",-0.889838, 0.000000,0.000000)],
     },
     "NO2": {
-        "natoms"  : 3,
-        "mass"    : 46.005000,
         "rotcons" : [2.345876E+11, 1.289036E+10, 1.221894E+10],
-        "islinear": False,
         "freqs"   : [74959.5, 140638.1, 172660.0],
         "ZPE"     : 0.00884516,
-        "unpaired": 1,
-        "charge"  : 0,
         "E0"      : -205.06973401,
-        "xyz"     : [("N",-0.000000,-0.000957,-0.000000), ("O",1.106916,0.469289,0.000000), ("O",-1.106916,0.469289,-0.000000)],
+        "xyz"     : [("N", 0.000000,-0.000957, 0.000000),
+                     ("O", 1.106916, 0.469289, 0.000000),
+                     ("O",-1.106916, 0.469289, 0.000000)],
     },
 }
+# --------------------------------------------- #
 REFERENCE_DFT[("o3lyp-d4","6-31g*")] = {
     "N2O4": {
-        "natoms"  : 6,
-        "mass"    : 92.010000,
         "rotcons" : [6.504970E+09, 3.566799E+09, 2.303659E+09],
-        "islinear": False,
         "freqs"   : [9322.2, 21657.8, 28129.5, 43104.5, 49001.9, 68325.5, 75718.3, 84106.9, 134546.3, 148195.6, 186841.6, 189102.9],
         "ZPE"     : 0.02364858,
-        "unpaired": 0,
-        "charge"  : 0,
         "E0"      : -410.06535386,
-        "xyz"     : [("O",-1.362638,1.101817,0.000000), ("O",1.362638,1.101817,0.000000), ("O",-1.362638,-1.101817,0.000000), ("O",1.362638,-1.101817,0.000000), ("N",-0.903399,0.000000,0.000000), ("N",0.903399,-0.000000,0.000000)],
+        "xyz"     : [("O",-1.362638, 1.101817,0.000000),
+                     ("O", 1.362638, 1.101817,0.000000),
+                     ("O",-1.362638,-1.101817,0.000000),
+                     ("O", 1.362638,-1.101817,0.000000),
+                     ("N",-0.903399, 0.000000,0.000000),
+                     ("N", 0.903399,-0.000000,0.000000)],
     },
     "NO2": {
-        "natoms"  : 3,
-        "mass"    : 46.005000,
         "rotcons" : [2.357613E+11, 1.292175E+10, 1.225032E+10],
-        "islinear": False,
         "freqs"   : [75362.0, 141528.5, 175828.6],
         "ZPE"     : 0.00894680,
-        "unpaired": 1,
-        "charge"  : 0,
         "E0"      : -205.01942708,
-        "xyz"     : [("N",-0.000000,-0.000093,-0.000000), ("O",1.105571,0.468980,0.000000), ("O",-1.105571,0.468980,-0.000000)],
+        "xyz"     : [("N",-0.000000,-0.000093,-0.000000),
+                     ("O", 1.105571, 0.468980, 0.000000),
+                     ("O",-1.105571, 0.468980,-0.000000)],
     },
 }
+# --------------------------------------------- #
 REFERENCE_DFT[("pbe0-d4","6-31g*")] = {
     "N2O4": {
-        "natoms"  : 6,
-        "mass"    : 92.010000,
         "rotcons" : [6.563188E+09, 3.809745E+09, 2.410511E+09],
-        "islinear": False,
         "freqs"   : [9880.8, 25275.1, 32708.3, 46475.4, 53223.9, 73274.6, 77995.2, 86001.8, 138629.8, 150660.3, 191477.3, 194573.6],
         "ZPE"     : 0.02460822,
-        "unpaired": 0,
-        "charge"  : 0,
         "E0"      : -409.75002583,
-        "xyz"     : [("O",-1.320985,1.096920,0.000000), ("O",1.320985,1.096920,0.000000), ("O",-1.320985,-1.096920,0.000000), ("O",1.320985,-1.096920,0.000000), ("N",-0.865419,0.000000,0.000000), ("N",0.865419,-0.000000,0.000000)],
+        "xyz"     : [("O",-1.320985, 1.096920,0.000000),
+                     ("O", 1.320985, 1.096920,0.000000),
+                     ("O",-1.320985,-1.096920,0.000000),
+                     ("O", 1.320985,-1.096920,0.000000),
+                     ("N",-0.865419, 0.000000,0.000000),
+                     ("N", 0.865419,-0.000000,0.000000)],
     },
     "NO2": {
-        "natoms"  : 3,
-        "mass"    : 46.005000,
         "rotcons" : [2.423270E+11, 1.305672E+10, 1.238919E+10],
-        "islinear": False,
         "freqs"   : [76657.3, 145949.1, 181593.5],
         "ZPE"     : 0.00920835,
-        "unpaired": 1,
-        "charge"  : 0,
         "E0"      : -204.86015716,
-        "xyz"     : [("N",0.000000,0.004115,0.000000), ("O",1.099841,0.466790,0.000000), ("O",-1.099841,0.466790,0.000000)],
+        "xyz"     : [("N", 0.000000,0.004115,0.000000),
+                     ("O", 1.099841,0.466790,0.000000),
+                     ("O",-1.099841,0.466790,0.000000)],
     },
 }
+# --------------------------------------------- #
+for k in REFERENCE_DFT.keys():
+    REFERENCE_DFT[k]["N2O4"]["natoms"  ] = 6
+    REFERENCE_DFT[k]["N2O4"]["mass"    ] = 92.010000
+    REFERENCE_DFT[k]["N2O4"]["islinear"] = False
+    REFERENCE_DFT[k]["N2O4"]["unpaired"] = 0
+    REFERENCE_DFT[k]["N2O4"]["charge"  ] = 0
+# --------------------------------------------- #
+for k in REFERENCE_DFT.keys():
+    REFERENCE_DFT[k]["NO2" ]["natoms"  ] = 3
+    REFERENCE_DFT[k]["NO2" ]["mass"    ] = 46.005000
+    REFERENCE_DFT[k]["NO2" ]["islinear"] = False
+    REFERENCE_DFT[k]["NO2" ]["unpaired"] = 1
+    REFERENCE_DFT[k]["NO2" ]["charge"  ] = 0
 # --------------------------------------------- #
 def load_reference_dft(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
     """Alternative to optimize_and_freqs_n2o4: returns the molecular data of a
@@ -434,6 +442,7 @@ def load_reference_dft(molecule,UNPAIREDS,CHARGES,key,GEOMINFO):
     The charge and the number of unpaired electrons entered by the student must
     be the right ones, and the rotational symmetry number is left unassigned
     (sigma = 1): it has to be set in the following section of the notebook."""
+
     print(rf" * Molecule: {molecule:s}")
     key = tuple(key[:2])   # (functional,basis); the reference data were obtained with grid level 5
     if key not in REFERENCE_DFT or molecule not in REFERENCE_DFT[key]:
